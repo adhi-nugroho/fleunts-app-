@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Ui;
 
 use Illuminate\View\Component;
 use Illuminate\View\View;
@@ -56,6 +56,6 @@ class Fa extends Component
     {
         $icon = self::MAP[$this->name] ?? $this->name;
 
-        return view('components.fa', ['icon' => $icon]);
+        return view('components.ui.fa', ['icon' => $icon]);
     }
 }

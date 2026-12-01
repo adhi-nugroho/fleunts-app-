@@ -5,6 +5,12 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
+  --color-brand-orange: #ec5e27;
+  --color-brand-milk: #fdfdf1;
+  /* Varian gelap untuk tombol solid: 4.8:1 dan 6:1 dengan teks putih. */
+  --color-brand-orange-700: #c54a17;
+  --color-brand-orange-800: #ad3f12;
+
   --font-sans:
     Figtree, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
@@ -34,11 +40,22 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  [x-cloak] {
+    display: none !important;
+  }
+
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* Base style tombol; utility yang dipasang di component menang karena layer utilities di atas components. */
+@layer components {
+  .ui-button {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:cursor-not-allowed disabled:opacity-50;
   }
 }

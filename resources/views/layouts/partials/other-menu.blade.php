@@ -11,6 +11,6 @@
             </button>
         </div>
 
-        <x-nav-links label="Menu lainnya" />
+        <x-navigation.nav-links label="Menu lainnya" />
     </div>
 </div>

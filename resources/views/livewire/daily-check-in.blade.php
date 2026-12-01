@@ -2,7 +2,7 @@
     <h2 id="checkin-heading" class="text-lg font-bold tracking-tight">Daily check-in</h2>
     <div class="mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
         <div class="flex items-center gap-3">
-            <x-streak-flame :days="$streak" />
+            <x-gamification.streak-flame :days="$streak" />
             <div>
                 <p class="text-2xl font-extrabold tracking-tight text-stone-900">{{ $streak }} <span class="text-sm font-medium text-stone-500">hari</span></p>
                 <p class="text-xs text-stone-500">Runtutan belajarmu</p>
@@ -12,7 +12,7 @@
             @foreach ($this->week as [$day, $done])
                 <span role="listitem" class="flex flex-col items-center gap-1">
                     @if ($done)
-                        <x-streak-day :streak="$streak" />
+                        <x-gamification.streak-day :streak="$streak" />
                     @else
                         <span class="grid size-9 place-items-center rounded-full bg-white text-[11px] font-bold text-stone-400 ring-1 ring-stone-200">{{ $day }}</span>
                     @endif

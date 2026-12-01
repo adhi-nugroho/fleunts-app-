@@ -8,8 +8,8 @@
         <nav class="lg:sticky lg:top-20 lg:self-start" aria-label="Menu pengaturan">
             <div class="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
                 @foreach ($tabs as $item)
-                    <a wire:navigate href="{{ route('settings.show', ['tab' => $item['key']]) }}" @if ($tab === $item['key']) aria-current="page" @endif class="flex shrink-0 items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-semibold {{ $tab === $item['key'] ? 'bg-white text-stone-900 shadow-sm ring-1 ring-stone-200 lg:border-l-4 lg:border-amber-500 lg:rounded-l-none' : 'text-stone-500 hover:bg-white hover:text-stone-900' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
-                        <x-fa :name="$item['icon']" class="size-4 shrink-0 {{ $tab === $item['key'] ? 'text-amber-500' : '' }}" />
+                    <a href="{{ route('settings.show', ['tab' => $item['key']]) }}" @if ($tab === $item['key']) aria-current="page" @endif class="flex shrink-0 items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-semibold {{ $tab === $item['key'] ? 'bg-white text-stone-900 shadow-sm ring-1 ring-stone-200 lg:border-l-4 lg:border-amber-500 lg:rounded-l-none' : 'text-stone-500 hover:bg-white hover:text-stone-900' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                        <x-ui.fa :name="$item['icon']" class="size-4 shrink-0 {{ $tab === $item['key'] ? 'text-amber-500' : '' }}" />
                         {{ $item['label'] }}
                     </a>
                 @endforeach
@@ -27,7 +27,7 @@
                     <p class="text-sm font-bold">Foto Diri</p>
                     <div class="mt-2 flex items-start gap-4">
                         <span class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-stone-200 text-stone-400">
-                            <x-fa name="user" class="size-10" />
+                            <x-ui.fa name="user" class="size-10" />
                         </span>
                         <div>
                             <button type="button" class="rounded-lg bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">Pilih Foto</button>
@@ -49,7 +49,7 @@
                     <div>
                         <label for="email" class="text-sm font-bold">Email</label>
                         <input id="email" type="email" value="{{ $profile['email'] }}" disabled class="mt-1.5 block w-full rounded-lg border border-stone-300 bg-stone-100 px-3.5 py-2.5 text-sm text-stone-500">
-                        <p class="mt-1.5 text-xs text-stone-500">Ubah alamat email lewat menu <a wire:navigate href="{{ route('settings.show', ['tab' => 'akun']) }}" class="font-semibold text-blue-800 hover:underline">Akun</a>.</p>
+                        <p class="mt-1.5 text-xs text-stone-500">Ubah alamat email lewat menu <a href="{{ route('settings.show', ['tab' => 'akun']) }}" class="font-semibold text-blue-800 hover:underline">Akun</a>.</p>
                     </div>
                     <div>
                         <label for="headline" class="text-sm font-bold">Headline</label>
@@ -133,7 +133,7 @@
                 <div class="mt-3 flex max-w-md">
                     <input type="email" value="adhin5045@gmail.com" disabled class="w-full rounded-l-lg border border-stone-300 bg-stone-100 px-3.5 py-2.5 text-sm text-stone-500">
                     <button type="button" class="shrink-0 rounded-r-lg border border-l-0 border-stone-300 px-3.5 text-stone-500 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800" aria-label="Ubah email">
-                        <x-fa name="pencil" class="size-4" />
+                        <x-ui.fa name="pencil" class="size-4" />
                     </button>
                 </div>
                 <p class="mt-2 max-w-lg text-xs text-stone-500">Perubahan berlaku setelah verifikasi email baru.</p>
@@ -149,7 +149,7 @@
                         <div class="mt-1.5 flex">
                             <input id="password" name="password" :type="show1 ? 'text' : 'password'" placeholder="Masukkan password baru" required class="w-full rounded-l-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none focus:ring-1 focus:ring-blue-800">
                             <button type="button" @click="show1 = !show1" class="shrink-0 rounded-r-lg border border-l-0 border-stone-300 px-3.5 text-stone-500 hover:bg-stone-50" :aria-label="show1 ? 'Sembunyikan' : 'Tampilkan'">
-                                <x-fa name="eye" class="size-4" />
+                                <x-ui.fa name="eye" class="size-4" />
                             </button>
                         </div>
                         <p class="mt-1.5 text-xs text-stone-500">Minimal 8 karakter, kombinasi huruf dan angka.</p>
@@ -159,7 +159,7 @@
                         <div class="mt-1.5 flex">
                             <input id="password_confirmation" name="password_confirmation" :type="show2 ? 'text' : 'password'" placeholder="Konfirmasi password" required class="w-full rounded-l-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none focus:ring-1 focus:ring-blue-800">
                             <button type="button" @click="show2 = !show2" class="shrink-0 rounded-r-lg border border-l-0 border-stone-300 px-3.5 text-stone-500 hover:bg-stone-50" :aria-label="show2 ? 'Sembunyikan' : 'Tampilkan'">
-                                <x-fa name="eye" class="size-4" />
+                                <x-ui.fa name="eye" class="size-4" />
                             </button>
                         </div>
                     </div>
@@ -181,7 +181,7 @@
                 <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Pilihan minat belajar">
                     @foreach ($interests as $interest)
                         <button type="button" class="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 {{ $interest['active'] ? 'bg-blue-900 text-white ring-blue-900' : 'bg-white text-stone-600 ring-stone-300 hover:ring-stone-400' }}">
-                            <x-fa :name="$interest['icon']" class="size-4" />
+                            <x-ui.fa :name="$interest['icon']" class="size-4" />
                             {{ $interest['label'] }}
                         </button>
                     @endforeach

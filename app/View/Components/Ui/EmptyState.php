@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Ui;
 
 use Illuminate\View\Component;
 use Illuminate\View\View;
@@ -17,6 +17,6 @@ class EmptyState extends Component
 
     public function render(): View
     {
-        return view('components.empty-state');
+        return view('components.ui.empty-state');
     }
 }

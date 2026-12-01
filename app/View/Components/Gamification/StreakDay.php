@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Gamification;
 
 use Closure;
 use Illuminate\View\Component;
@@ -36,7 +36,7 @@ class StreakDay extends Component
                 'plasma' => 'bg-gradient-to-br from-sky-300 to-white text-sky-600 shadow-[0_0_16px_-2px_var(--color-sky-300)]',
             ];
 
-            return view('components.streak-day', [
+            return view('components.gamification.streak-day', [
                 'tier' => $this->tier,
                 'boxClass' => $class . ' ' . $colors[$this->tier],
             ]);

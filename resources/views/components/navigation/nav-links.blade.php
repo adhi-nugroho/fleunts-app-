@@ -11,16 +11,16 @@ $items = [
     @foreach ($items as $item)
         @php($active = $item['route'] && request()->routeIs($item['route']))
         @if ($item['href'])
-            <a wire:navigate href="{{ $item['href'] }}" @if ($active) aria-current="page" @endif
+            <a href="{{ $item['href'] }}" @if ($active) aria-current="page" @endif
                 class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm {{ $active ? 'bg-white/10 font-semibold text-white' : 'font-medium text-white/70 hover:bg-white/5 hover:text-white' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-                <x-fa :name="$item['icon']" class="size-5 shrink-0" />
+                <x-ui.fa :name="$item['icon']" class="size-5 shrink-0" />
                 {{ $item['label'] }}
             </a>
         @else
             <span
                 class="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/50"
                 title="Segera hadir">
-                <x-fa :name="$item['icon']" class="size-5 shrink-0" />
+                <x-ui.fa :name="$item['icon']" class="size-5 shrink-0" />
                 {{ $item['label'] }}
                 <span
                     class="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white/70">Segera</span>

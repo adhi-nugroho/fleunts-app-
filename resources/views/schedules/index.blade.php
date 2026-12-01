@@ -2,7 +2,7 @@
 
     <nav class="flex gap-2 overflow-x-auto" aria-label="Filter jadwal">
         @foreach ($filters as $item)
-            <a wire:navigate href="{{ route('schedules.index', ['filter' => $item['key']]) }}" @if ($filter === $item['key']) aria-current="page" @endif class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold {{ $filter === $item['key'] ? 'bg-blue-900 text-white' : 'bg-white text-stone-500 ring-1 ring-stone-200 hover:ring-stone-300' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+            <a href="{{ route('schedules.index', ['filter' => $item['key']]) }}" @if ($filter === $item['key']) aria-current="page" @endif class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold {{ $filter === $item['key'] ? 'bg-blue-900 text-white' : 'bg-white text-stone-500 ring-1 ring-stone-200 hover:ring-stone-300' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                 {{ $item['label'] }}
             </a>
         @endforeach
@@ -32,7 +32,7 @@
                 </div>
             </article>
         @empty
-            <x-empty-state title="Tidak ada jadwal" message="Belum ada sesi di kategori ini. Coba filter lain." icon="calendar-days" />
+            <x-ui.empty-state title="Tidak ada jadwal" message="Belum ada sesi di kategori ini. Coba filter lain." icon="calendar-days" />
         @endforelse
     </div>
 

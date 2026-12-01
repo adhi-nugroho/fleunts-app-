@@ -6,7 +6,7 @@
             <div class="relative shrink-0">
                 <span class="grid size-24 place-items-center rounded-full bg-white/15 text-3xl font-extrabold text-white sm:size-28">AN</span>
                 <button type="button" class="absolute -bottom-1 -right-1 grid size-9 place-items-center rounded-full border-2 border-blue-900 bg-white text-blue-900 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="Ubah foto profil">
-                    <x-fa name="pencil" class="size-4" />
+                    <x-ui.fa name="pencil" class="size-4" />
                 </button>
             </div>
             <div class="min-w-0">
@@ -14,17 +14,17 @@
                 <p class="mt-1 text-sm font-medium text-blue-200">{{ $user['headline'] }}</p>
                 <dl class="mt-3 space-y-1.5 text-sm text-blue-100">
                     <div class="flex items-center gap-2">
-                        <x-fa name="bolt" class="size-4 shrink-0 text-amber-300" />
+                        <x-ui.fa name="bolt" class="size-4 shrink-0 text-amber-300" />
                         <dt class="sr-only">XP</dt>
                         <dd class="font-semibold">{{ number_format($user['xp'], 0, ',', '.') }} XP</dd>
                     </div>
                     <div class="flex items-center gap-2">
-                        <x-fa name="circle-check" class="size-4 shrink-0 text-emerald-300" />
+                        <x-ui.fa name="circle-check" class="size-4 shrink-0 text-emerald-300" />
                         <dt class="sr-only">Bergabung</dt>
                         <dd>{{ $user['joined'] }}</dd>
                     </div>
                     <div class="flex items-center gap-2">
-                        <x-fa name="location-dot" class="size-4 shrink-0 text-blue-300" />
+                        <x-ui.fa name="location-dot" class="size-4 shrink-0 text-blue-300" />
                         <dt class="sr-only">Lokasi</dt>
                         <dd>{{ $user['location'] }}</dd>
                     </div>
@@ -40,7 +40,7 @@
     {{-- Tab statistik --}}
     <nav class="mt-6 flex gap-2 overflow-x-auto" aria-label="Statistik akun">
         @foreach ($tabs as $item)
-            <a wire:navigate href="{{ route('account.show', ['tab' => $item['key']]) }}" @if ($tab === $item['key']) aria-current="page" @endif class="flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white {{ $tab === $item['key'] ? 'bg-blue-900' : 'bg-blue-800/70 hover:bg-blue-800' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+            <a href="{{ route('account.show', ['tab' => $item['key']]) }}" @if ($tab === $item['key']) aria-current="page" @endif class="flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white {{ $tab === $item['key'] ? 'bg-blue-900' : 'bg-blue-800/70 hover:bg-blue-800' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                 {{ $item['label'] }}
                 <span class="text-blue-200">{{ $item['count'] }}</span>
             </a>
@@ -53,14 +53,14 @@
         @forelse ($courses as $course)
             <article class="flex flex-col rounded-2xl border border-stone-200 bg-white p-5">
                 <p class="inline-flex items-center gap-1.5 text-xs font-bold {{ $course['status'] === 'Lulus' ? 'text-emerald-600' : 'text-blue-700' }}">
-                    <x-fa name="{{ $course['status'] === 'Lulus' ? 'circle-check' : 'spinner' }}" class="size-4" />
+                    <x-ui.fa name="{{ $course['status'] === 'Lulus' ? 'circle-check' : 'spinner' }}" class="size-4" />
                     {{ $course['status'] }}
                 </p>
                 <h3 class="mt-2 font-bold leading-snug">{{ $course['title'] }}</h3>
                 <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-stone-500">
-                    <span class="inline-flex items-center gap-1.5"><x-fa name="clock" class="size-3.5" />{{ $course['hours'] }}</span>
-                    <span class="inline-flex items-center gap-1.5"><x-fa name="star" class="size-3.5 text-amber-400" />{{ $course['rating'] }}</span>
-                    <span class="inline-flex items-center gap-1.5"><x-fa name="signal" class="size-3.5" />{{ $course['level'] }}</span>
+                    <span class="inline-flex items-center gap-1.5"><x-ui.fa name="clock" class="size-3.5" />{{ $course['hours'] }}</span>
+                    <span class="inline-flex items-center gap-1.5"><x-ui.fa name="star" class="size-3.5 text-amber-400" />{{ $course['rating'] }}</span>
+                    <span class="inline-flex items-center gap-1.5"><x-ui.fa name="signal" class="size-3.5" />{{ $course['level'] }}</span>
                 </p>
                 <p class="mt-3 text-sm leading-relaxed text-stone-600">{{ $course['description'] }}</p>
                 <div class="mt-4 flex items-center gap-3">
@@ -77,7 +77,7 @@
     </section>
     @elseif ($tab === 'event')
     <section class="mt-6" aria-label="Event yang diikuti">
-        <x-empty-state title="Belum ada event" message="Event speaking club dan try out yang kamu ikuti akan tercatat di sini." icon="calendar-days" actionLabel="Lihat event" actionHref="#" />
+        <x-ui.empty-state title="Belum ada event" message="Event speaking club dan try out yang kamu ikuti akan tercatat di sini." icon="calendar-days" actionLabel="Lihat event" actionHref="#" />
     </section>
     @endif
 

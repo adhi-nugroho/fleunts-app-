@@ -5,8 +5,7 @@
         <nav class="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-stone-200/80 p-1"
             aria-label="Filter kursus">
             @foreach ($tabs as $item)
-                <a wire:navigate
-                    href="{{ route('courses.index', ['tab' => $item['key']] + ($q !== '' ? ['q' => $q] : [])) }}"
+                <a href="{{ route('courses.index', ['tab' => $item['key']] + ($q !== '' ? ['q' => $q] : [])) }}"
                     @if ($tab === $item['key']) aria-current="page" @endif
                     class="shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors {{ $tab === $item['key'] ? 'bg-white text-blue-900 shadow-sm' : 'text-stone-600 hover:bg-white/60 hover:text-stone-900' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                     {{ $item['label'] }}
@@ -15,14 +14,14 @@
         </nav>
 
         {{-- Cari --}}
-        <x-search-bar action="{{ route('courses.index') }}" :value="$q" placeholder="Cari kursus saya"
+        <x-form.search-bar action="{{ route('courses.index') }}" :value="$q" placeholder="Cari kursus saya"
             class="w-full sm:ml-auto sm:w-72">
             <input type="hidden" name="tab" value="{{ $tab }}">
             <input type="hidden" name="kategori" value="{{ $category }}">
             <input type="hidden" name="kemajuan" value="{{ $level }}">
             <input type="hidden" name="instruktur" value="{{ $tutor }}">
             <input type="hidden" name="sort" value="{{ $sort }}">
-        </x-search-bar>
+        </x-form.search-bar>
     </div>
 
     {{-- Filter --}}
@@ -39,7 +38,7 @@
                         </option>
                     @endforeach
                 </select>
-                <x-fa name="chevron-down"
+                <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
             <label class="relative">
@@ -52,7 +51,7 @@
                         </option>
                     @endforeach
                 </select>
-                <x-fa name="chevron-down"
+                <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
             <label class="relative">
@@ -65,7 +64,7 @@
                             {{ $option }}</option>
                     @endforeach
                 </select>
-                <x-fa name="chevron-down"
+                <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
             <label class="relative">
@@ -76,7 +75,7 @@
                     <option value="nama" @selected($sort === 'nama')>Urutkan: Nama A-Z</option>
                     <option value="progres" @selected($sort === 'progres')>Urutkan: Progres Tertinggi</option>
                 </select>
-                <x-fa name="chevron-down"
+                <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
         </div>
@@ -98,7 +97,7 @@
                     <button type="button"
                         class="absolute right-2.5 top-2.5 grid size-8 place-items-center rounded-lg bg-white/90 text-stone-600 opacity-0 transition-opacity hover:text-stone-900 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
                         aria-label="Opsi {{ $course->title }}">
-                        <x-fa name="ellipsis-vertical" class="size-4" />
+                        <x-ui.fa name="ellipsis-vertical" class="size-4" />
                     </button>
                 </div>
                 <div class="h-1.5 bg-stone-100" role="progressbar" aria-valuenow="{{ $course->progress }}"
@@ -116,7 +115,7 @@
                                 course</a>
                             <a href="#"
                                 class="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-                                <x-fa name="arrow-down-tray" class="size-4" />
+                                <x-ui.fa name="arrow-down-tray" class="size-4" />
                                 Download sertifikat
                             </a>
                         @elseif ($course->progress > 0)
@@ -133,7 +132,7 @@
             </article>
         @empty
             <div class="sm:col-span-2 xl:col-span-3">
-                <x-empty-state title="Tidak ketemu" message="Coba kata kunci lain atau ganti tab filternya."
+                <x-ui.empty-state title="Tidak ketemu" message="Coba kata kunci lain atau ganti tab filternya."
                     icon="magnifying-glass" />
             </div>
         @endforelse

@@ -34,16 +34,6 @@
     </div>
 
     @livewireScripts
-    <script>
-        document.addEventListener('livewire:navigated', () => {
-            document.body.classList.remove('othermenu-open');
-            document.querySelectorAll('[x-data]').forEach((el) => {
-                if (el.__x) {
-                    el.__x.$data.othermenu = false;
-                }
-            });
-        });
-    </script>
 </body>
 
 </html>

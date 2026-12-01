@@ -1,0 +1,69 @@
+{
+	{$CADDY_GLOBAL_OPTIONS}
+
+	admin {$CADDY_SERVER_ADMIN_HOST}:{$CADDY_SERVER_ADMIN_PORT}
+
+	frankenphp {
+		worker {
+			file "{$APP_PUBLIC_PATH}/frankenphp-worker.php"
+			{$CADDY_SERVER_WORKER_DIRECTIVE}
+			{$CADDY_SERVER_WATCH_DIRECTIVES}
+		}
+	}
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+www.{$CADDY_SERVER_SERVER_NAME} {
+	redir https://{$CADDY_SERVER_SERVER_NAME}{uri} 301
+}
+
+{$CADDY_SERVER_SERVER_NAME} {
+	log {
+		level {$CADDY_SERVER_LOG_LEVEL}
+
+		# Redact the authorization query parameter that can be set by Mercure...
+		format filter {
+			wrap {$CADDY_SERVER_LOGGER}
+			fields {
+				uri query {
+					replace authorization REDACTED
+				}
+			}
+		}
+	}
+
+	route {
+		root * "{$APP_PUBLIC_PATH}"
+
+		# CORS headers — origin dinamis dari request header
+		@has_origin header Origin *
+		header @has_origin {
+			Access-Control-Allow-Origin "{http.request.header.Origin}"
+			Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+			Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With, Accept, X-Inertia, X-Inertia-Version"
+			Access-Control-Allow-Credentials "true"
+			Access-Control-Max-Age "86400"
+		}
+
+		# Handle CORS preflight
+		@cors_preflight method OPTIONS
+		respond @cors_preflight 204
+
+		# Custom static assets caching (1 year TTL)
+		@static path_regexp static_files \.(ico|css|js|gif|jpg|jpeg|png|svg|woff|woff2|webp|mp4)$
+		header @static Cache-Control "public, max-age=31536000, immutable"
+
+		encode zstd br gzip
+
+		# Mercure configuration is injected here...
+		{$CADDY_SERVER_EXTRA_DIRECTIVES}
+
+		php_server {
+			index frankenphp-worker.php
+			try_files {path} frankenphp-worker.php
+			# Required for the public/storage/ directory...
+			resolve_root_symlink
+		}
+	}
+}

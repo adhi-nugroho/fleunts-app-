@@ -1,0 +1,64 @@
+# Git & editor
+.git
+.github
+.gitignore
+.gitattributes
+.editorconfig
+.idea
+.vscode
+.cursor
+.zed
+.codex
+.nova
+.phpactor.json
+.opencode
+.ai
+
+# Env (jangan bake kredensial ke image)
+.env
+.env.backup
+.env.production
+.env.*.local
+
+# Dependencies (di-install ulang di dalam build)
+node_modules
+vendor
+
+# Build output lama (dibangun ulang via bun run build)
+public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+
+# Storage runtime (dibuat kosong, isi log/cache tidak ikut)
+storage/*.key
+storage/pail
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/public/*
+
+# Cache lama
+bootstrap/cache/*.php
+
+# Database lokal
+database/*.sqlite
+
+# Test & docs (tidak perlu di image prod)
+tests
+.phpunit.cache
+.phpunit.result.cache
+README.md
+
+# Compose (tidak perlu di dalam image, kecuali proxy)
+/compose.yml
+/compose.override.yml
+!/proxy/Caddyfile
+
+# OS & misc
+.DS_Store
+Thumbs.db
+*.log
+Homestead.json
+Homestead.yaml

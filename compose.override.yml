@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: php/Dockerfile
+      target: dev
+    volumes:
+      - .:/app
+    command: ["php", "artisan", "octane:start", "--host=0.0.0.0", "--port=8000", "--watch", "--max-requests=550"]
+
+  app2:
+    volumes:
+      - .:/app
+    command: ["php", "artisan", "octane:start", "--host=0.0.0.0", "--port=8000", "--watch", "--max-requests=550"]
+
+  queue:
+    volumes:
+      - .:/app
+
+  reverb:
+    volumes:
+      - .:/app
+
+  scheduler:
+    volumes:
+      - .:/app

@@ -1,0 +1,16 @@
+{
+	admin off
+}
+
+:8090 {
+	log {
+		output stdout
+	}
+
+	reverse_proxy app:8000 app2:8000 {
+		lb_policy round_robin
+		fail_duration 10s
+		max_fails 2
+		unhealthy_status 5xx
+	}
+}

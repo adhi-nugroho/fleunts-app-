@@ -8,45 +8,45 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $stats = [
-            ['label' => 'Kursus aktif', 'value' => 4, 'hint' => '2 hampir selesai'],
-            ['label' => 'Jam belajar', 'value' => '18,5', 'hint' => 'minggu ini 3,2 jam'],
-            ['label' => 'Sertifikat', 'value' => 2, 'hint' => '1 menunggu verifikasi'],
-            ['label' => 'Runtutan harian', 'value' => '12 hari', 'hint' => 'rekor pribadimu'],
-        ];
-
-        $continueCourses = [
+        $progressCourses = [
             [
                 'title' => 'Bahasa Inggris untuk Percakapan Sehari-hari',
                 'level' => 'Menengah',
                 'progress' => 72,
                 'next' => 'Unit 8: Small Talk di Kantor',
-                'minutes_left' => 25,
-                'color' => 'emerald',
             ],
             [
                 'title' => 'TOEFL Preparation: Structure & Reading',
                 'level' => 'Lanjutan',
                 'progress' => 45,
                 'next' => 'Latihan 12: Inference Questions',
-                'minutes_left' => 40,
-                'color' => 'sky',
+            ],
+        ];
+
+        $recommendations = [
+            [
+                'title' => 'Pronunciation Clinic: Sounds P, B & V',
+                'meta' => 'Pelafalan · 12 materi · 3 jam',
+                'tag' => 'Cocok untuk levelmu',
             ],
             [
-                'title' => 'Business Writing & Email Profesional',
-                'level' => 'Dasar',
-                'progress' => 18,
-                'next' => 'Unit 2: Formal vs Informal Tone',
-                'minutes_left' => 15,
-                'color' => 'amber',
+                'title' => 'Listening Lab: Berita & Podcast Harian',
+                'meta' => 'Mendengar · 20 materi · 5 jam',
+                'tag' => 'Naikkan skor listening',
+            ],
+            [
+                'title' => 'Grammar Sprint: Tenses dalam 7 Hari',
+                'meta' => 'Tata bahasa · 14 materi · 4 jam',
+                'tag' => 'Perkuat fondasi',
             ],
         ];
 
-        $schedule = [
-            ['time' => '19:00', 'title' => 'Live class: Speaking Club', 'meta' => 'Bersama Ms. Sarah · 45 mnt'],
-            ['time' => 'Besok', 'title' => 'Kuis Unit 8: Small Talk', 'meta' => '20 soal · tenggat 23:59'],
+        $events = [
+            ['date' => '12 Des', 'title' => 'Speaking Club: Travel Stories', 'meta' => '19:00 WIB · Bersama Ms. Sarah · daring'],
+            ['date' => '15 Des', 'title' => 'Try Out TOEFL Mini', 'meta' => '09:00 WIB · 40 soal · gratis'],
+            ['date' => '20 Des', 'title' => 'Webinar: CV & Interview Inggris', 'meta' => '13:00 WIB · Bersama HRD startup'],
         ];
 
-        return view('home.index', compact('stats', 'continueCourses', 'schedule'));
+        return view('home.index', compact('progressCourses', 'recommendations', 'events'));
     }
 }

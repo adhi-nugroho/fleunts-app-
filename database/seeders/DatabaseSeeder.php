@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\ForumCategory;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -21,5 +22,18 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        $categories = [
+            ['name' => 'FC Football', 'slug' => 'fc-football'],
+            ['name' => 'FC Movies', 'slug' => 'fc-movies'],
+            ['name' => 'FC News', 'slug' => 'fc-news'],
+            ['name' => 'FC VideoGames', 'slug' => 'fc-videogames'],
+            ['name' => 'Weekly Forum', 'slug' => 'weekly-forum'],
+            ['name' => 'Weekly Forum with Native Speaker', 'slug' => 'weekly-native'],
+        ];
+
+        foreach ($categories as $category) {
+            ForumCategory::firstOrCreate(['slug' => $category['slug']], $category);
+        }
     }
 }

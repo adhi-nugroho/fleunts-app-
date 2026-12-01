@@ -15,17 +15,17 @@
     @livewireStyles
 </head>
 
-<body class="font-sans antialiased fixed inset-0 overflow-hidden bg-black p-0 text-zinc-950 lg:pt-3 lg:pr-3">
-    <div x-data="{ sidebar: false }" class="min-h-screen lg:flex">
+<body class="font-sans antialiased fixed inset-0 overflow-hidden bg-stone-900 p-0 text-stone-900 lg:pt-3 lg:pr-3">
+    <div x-data="{ othermenu: false }" class="min-h-screen lg:flex">
 
         @include('layouts.partials.sidebar')
-        @include('layouts.partials.sidebar-drawer')
+        @include('layouts.partials.other-menu')
 
-        <div class="h-dvh flex-1 flex-col overflow-y-auto overscroll-contain bg-zinc-100 scrollbar-none lg:ml-64 lg:rounded-t-2xl [&::-webkit-scrollbar]:hidden">
+        <div
+            class="h-dvh flex-1 flex-col overflow-y-auto overscroll-contain bg-stone-50 scrollbar-none lg:ml-64 lg:rounded-t-2xl [&::-webkit-scrollbar]:hidden">
             @include('layouts.partials.topbar')
 
-            <main
-                class="px-5 pt-7 pb-28 sm:px-8 lg:px-10 lg:pt-10 lg:pb-10">
+            <main class="px-5 pt-7 pb-28 sm:px-8 lg:px-10 lg:pt-10 lg:pb-10">
                 {{ $slot }}
             </main>
         </div>
@@ -34,6 +34,16 @@
     </div>
 
     @livewireScripts
+    <script>
+        document.addEventListener('livewire:navigated', () => {
+            document.body.classList.remove('othermenu-open');
+            document.querySelectorAll('[x-data]').forEach((el) => {
+                if (el.__x) {
+                    el.__x.$data.othermenu = false;
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

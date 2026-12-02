@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -42,17 +43,17 @@ class CourseController extends Controller
         ];
 
         $courses = collect($all)
-            ->when($tab === 'berjalan', fn ($c) => $c->where('progress', '>', 0)->where('progress', '<', 100))
-            ->when($tab === 'selesai', fn ($c) => $c->where('progress', 100))
-            ->when($tab === 'wishlist', fn ($c) => $c->where('tab', 'wishlist'))
-            ->when($program !== '', fn ($c) => $c->where('program', $program))
-            ->when($category !== 'Semua', fn ($c) => $c->where('category', $category))
-            ->when($level !== 'Semua', fn ($c) => $c->where('level', $level))
-            ->when($tutor !== 'Semua', fn ($c) => $c->where('tutor', $tutor))
-            ->when($q !== '', fn ($c) => $c->filter(fn ($x) => str_contains(strtolower($x['title']), strtolower($q))))
-            ->when($sort === 'nama', fn ($c) => $c->sortBy('title'))
-            ->when($sort === 'progres', fn ($c) => $c->sortByDesc('progress'))
-            ->map(fn ($c) => (object) ($c + ['slug' => Str::slug($c['title'])]));
+            ->when($tab === 'berjalan', fn($c) => $c->where('progress', '>', 0)->where('progress', '<', 100))
+            ->when($tab === 'selesai', fn($c) => $c->where('progress', 100))
+            ->when($tab === 'wishlist', fn($c) => $c->where('tab', 'wishlist'))
+            ->when($program !== '', fn($c) => $c->where('program', $program))
+            ->when($category !== 'Semua', fn($c) => $c->where('category', $category))
+            ->when($level !== 'Semua', fn($c) => $c->where('level', $level))
+            ->when($tutor !== 'Semua', fn($c) => $c->where('tutor', $tutor))
+            ->when($q !== '', fn($c) => $c->filter(fn($x) => str_contains(strtolower($x['title']), strtolower($q))))
+            ->when($sort === 'nama', fn($c) => $c->sortBy('title'))
+            ->when($sort === 'progres', fn($c) => $c->sortByDesc('progress'))
+            ->map(fn($c) => (object) ($c + ['slug' => Str::slug($c['title'])]));
 
         $filterOptions = [
             'kategori' => collect($all)->pluck('category')->unique()->sort()->values(),
@@ -63,14 +64,51 @@ class CourseController extends Controller
         return view('courses.index', compact('tab', 'tabs', 'courses', 'q', 'category', 'level', 'tutor', 'sort', 'filterOptions', 'program', 'programName'));
     }
 
+    public function landing(Request $request): View
+    {
+        $q = trim($request->query('q', ''));
+        $program = $request->query('program', '');
+
+        $programs = collect(LearningPathController::programs())->pluck('name', 'slug');
+        $programName = $programs[$program] ?? null;
+
+        $courses = collect($this->courses())
+            ->when($program !== '', fn($all) => $all->where('program', $program))
+            ->when($q !== '', fn($all) => $all->filter(
+                fn($course) => str_contains(strtolower($course['title']), strtolower($q))
+            ))
+            ->map(fn($course) => (object) ($course + ['slug' => Str::slug($course['title'])]));
+
+        return view('catalog.index', compact('courses', 'programs', 'programName', 'q', 'program'));
+    }
+
     public function catalog(): View
     {
         $courses = collect($this->courses())
-            ->map(fn ($course) => (object) ($course + ['slug' => Str::slug($course['title'])]));
+            ->map(fn($course) => (object) ($course + ['slug' => Str::slug($course['title'])]));
 
         $programs = collect(LearningPathController::programs())->pluck('name', 'slug');
 
         return view('kelas.index', compact('courses', 'programs'));
+    }
+
+    public function detail(string $course): View
+    {
+        $course = $this->findCourse($course);
+        $programName = collect(LearningPathController::programs())
+            ->firstWhere('slug', $course['program'])['name'] ?? 'Fluentz';
+
+        $others = collect($this->courses())
+            ->reject(fn($candidate) => Str::slug($candidate['title']) === $course['slug'])
+            ->take(3)
+            ->map(fn($candidate) => (object) ($candidate + ['slug' => Str::slug($candidate['title'])]));
+
+        return view(Auth::check() ? 'courses.detail' : 'courses.detail-public', [
+            'course' => $course,
+            'modules' => $this->modules(),
+            'programName' => $programName,
+            'others' => $others,
+        ]);
     }
 
     public function show(string $course): RedirectResponse
@@ -97,8 +135,14 @@ class CourseController extends Controller
 
     public function quizAttempt(string $course, string $quiz): View
     {
-        return $this->page($this->findCourse($course), $this->modules(), null, 'quiz', $quiz,
-            'courses.quiz-attempt');
+        return $this->page(
+            $this->findCourse($course),
+            $this->modules(),
+            null,
+            'quiz',
+            $quiz,
+            'courses.quiz-attempt'
+        );
     }
 
     private function page(
@@ -138,14 +182,14 @@ class CourseController extends Controller
             return [null, null];
         }
 
-        $flat = collect($modules)->flatMap(fn ($module) => $module['items'])->values();
-        $index = $flat->search(fn ($candidate) => $candidate['slug'] === $item['slug']);
+        $flat = collect($modules)->flatMap(fn($module) => $module['items'])->values();
+        $index = $flat->search(fn($candidate) => $candidate['slug'] === $item['slug']);
 
         if ($index === false) {
             return [null, null];
         }
 
-        $link = fn (array $candidate) => [
+        $link = fn(array $candidate) => [
             'title' => $candidate['title'],
             'url' => route(
                 $candidate['type'] === 'lesson' ? 'courses.lessons.show' : 'courses.quizzes.show',
@@ -161,7 +205,7 @@ class CourseController extends Controller
 
     private function findCourse(string $slug): array
     {
-        $course = collect($this->courses())->first(fn ($candidate) => Str::slug($candidate['title']) === $slug);
+        $course = collect($this->courses())->first(fn($candidate) => Str::slug($candidate['title']) === $slug);
 
         abort_if($course === null, 404);
 
@@ -253,6 +297,45 @@ class CourseController extends Controller
                                     'd' => 'Saat menelepon',
                                 ],
                                 'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Manakah gambar sapaan yang paling tepat untuk atasan di pagi hari?',
+                                'type' => 'gambar',
+                                'image' => 'assets/kuis/soal-sapaan.png',
+                                'options' => [
+                                    'a' => ['label' => 'Gambar A', 'image' => 'assets/kuis/sapaan-a.png'],
+                                    'b' => ['label' => 'Gambar B', 'image' => 'assets/kuis/sapaan-b.png'],
+                                    'c' => ['label' => 'Gambar C', 'image' => 'assets/kuis/sapaan-c.png'],
+                                    'd' => ['label' => 'Gambar D', 'image' => 'assets/kuis/sapaan-d.png'],
+                                ],
+                                'answer' => 'c',
+                            ],
+                            [
+                                'prompt' => 'Dengarkan audio, lalu pilih sapaan yang diucapkan.',
+                                'type' => 'audio',
+                                'audio' => 'assets/kuis/sapaan.mp3',
+                                'options' => [
+                                    'a' => 'Good afternoon',
+                                    'b' => 'Good morning',
+                                    'c' => 'Good night',
+                                    'd' => 'Good bye',
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Dengarkan pertanyaan, lalu pilih respons audio yang paling tepat.',
+                                'type' => 'audio-pilihan',
+                                'audio' => 'assets/kuis/pertanyaan.mp3',
+                                'options' => [
+                                    'a' => ['label' => 'Respons A', 'audio' => 'assets/kuis/respons-a.mp3'],
+                                    'b' => ['label' => 'Respons B', 'audio' => 'assets/kuis/respons-b.mp3'],
+                                    'c' => ['label' => 'Respons C', 'audio' => 'assets/kuis/respons-c.mp3'],
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Tulis perkenalan dirimu dalam dua kalimat bahasa Inggris (nama, asal, pekerjaan).',
+                                'type' => 'essay',
                             ],
                         ],
                     ],

@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
             ForumCategory::firstOrCreate(['slug' => $category['slug']], $category);
         }
 
+        $this->call(RoleSeeder::class);
         $this->call(AdminSeeder::class);
     }
 }

@@ -11,7 +11,9 @@ use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('index');
+Route::get('/', [CourseController::class, 'landing'])->name('index');
+
+Route::get('/beranda', [HomeController::class, 'index'])->name('home.index');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::redirect('/', '/admin/courses');
@@ -29,6 +31,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 Route::get('/kursus-saya', [CourseController::class, 'index'])->name('courses.index');
 
 Route::get('/kelas', [CourseController::class, 'catalog'])->name('kelas.index');
+
+Route::get('/kelas/{course}', [CourseController::class, 'detail'])->name('kelas.show');
 
 Route::get('/learning-path', [LearningPathController::class, 'index'])->name('learning-paths.index');
 

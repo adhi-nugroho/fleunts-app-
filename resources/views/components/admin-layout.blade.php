@@ -53,7 +53,7 @@
                         <p class="truncate text-xs text-brand-milk/60">{{ auth()->user()?->email }}</p>
                     </div>
                 </div>
-                <a href="{{ route('index') }}"
+                <a href="{{ route('home.index') }}"
                     class="mt-3 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-brand-milk/70 hover:bg-brand-milk/10 hover:text-brand-milk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
                     <x-ui.fa name="arrow-left" class="size-4 shrink-0" />
                     Kembali ke aplikasi
@@ -71,7 +71,7 @@
                             <p class="truncate text-xs text-stone-500">{{ $subtitle }}</p>
                         @endif
                     </div>
-                    <a href="{{ route('index') }}"
+                    <a href="{{ route('home.index') }}"
                         class="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-white lg:hidden">
                         <x-ui.fa name="arrow-left" class="size-3.5" />
                         Aplikasi

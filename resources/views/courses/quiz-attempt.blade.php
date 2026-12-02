@@ -1,90 +1,136 @@
 <x-course-layout :course="$course" :modules="$modules" :current="$current" :item="$item">
 
-    <div x-data="quizAttempt({{ Js::from($item['questions']) }}, {{ $item['passing'] }}, {{ $item['minutes'] * 60 }})">
+    <div x-data="quizAttempt({{ Js::from($item['questions']) }}, {{ $item['passing'] }})" @quiz-timeout.window="submit()">
 
-        <div x-show="!finished" x-cloak>
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0">
-                    <a href="{{ route('courses.quizzes.show', [$course['slug'], $item['slug']]) }}"
-                        class="inline-flex items-center gap-2 text-sm font-semibold text-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
-                        <x-ui.fa name="arrow-left" class="size-4" />
-                        Aturan kuis
-                    </a>
-                    <h1 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">{{ $item['title'] }}</h1>
+        <audio x-ref="alarm" src="{{ asset('assets/audio/sound-civil-war.mp3') }}" preload="auto" class="hidden"></audio>
+
+        <div x-show="!finished" x-cloak :class="away ? 'pointer-events-none select-none blur-[3px]' : ''"
+            class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
+
+            <div class="min-w-0">
+                <div
+                    class="flex items-center gap-4 rounded-2xl bg-gradient-to-br from-brand-orange-700 to-brand-orange-900 p-5 sm:p-6">
+                    <span
+                        class="grid size-11 shrink-0 place-items-center rounded-full bg-brand-milk/15 text-brand-milk">
+                        <x-ui.fa name="question-mark-circle" class="size-6" />
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-xl font-extrabold tracking-tight text-brand-milk sm:text-2xl"
+                            x-text="'Soal Nomor ' + (current + 1)">Soal Nomor 1</p>
+                        <span
+                            class="mt-1 inline-block rounded-full bg-emerald-300/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-100">Pilihan
+                            Ganda</span>
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold tabular-nums"
-                    :class="left < 60 ? 'bg-red-50 text-red-700' : 'bg-stone-100 text-stone-700'">
-                    <x-ui.fa name="clock" class="size-4" />
-                    <span x-text="clock">--:--</span>
-                </div>
-            </div>
-
-            <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
-                <div class="h-full rounded-full bg-brand-orange transition-all duration-300"
-                    :style="`width: ${((current + 1) / questions.length) * 100}%`"></div>
-            </div>
-
-            <div class="mt-5 rounded-2xl border border-stone-200 bg-brand-milk p-5 sm:p-6">
-                @foreach ($item['questions'] as $index => $question)
-                    <fieldset x-show="current === {{ $index }}" x-cloak>
-                        <legend class="text-xs font-bold uppercase tracking-wider text-brand-orange-800">Soal
-                            {{ $index + 1 }} dari {{ count($item['questions']) }}</legend>
-                        <p class="mt-2 text-lg font-bold leading-snug">{{ $question['prompt'] }}</p>
-
-                        <div class="mt-4 space-y-2">
-                            @foreach ($question['options'] as $letter => $option)
-                                <label
-                                    class="flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-colors"
-                                    :class="answers[{{ $index }}] === '{{ $letter }}' ? 'border-brand-orange bg-brand-orange/5 font-semibold' :
-                                        'border-stone-200 hover:bg-stone-50'">
-                                    <input type="radio" name="q{{ $index }}" value="{{ $letter }}"
-                                        x-model="answers[{{ $index }}]"
-                                        class="mt-0.5 size-4 border-stone-300 text-brand-orange focus:ring-brand-orange">
-                                    <span><span class="font-bold uppercase">{{ $letter }}.</span> {{ $option }}</span>
-                                </label>
-                            @endforeach
+                <div class="mt-4 rounded-2xl border border-stone-200 bg-brand-milk p-5 sm:p-6">
+                    @foreach ($item['questions'] as $index => $question)
+                        <div x-show="current === {{ $index }}" x-cloak>
+                            @include('courses.quiz.type.' . ($question['type'] ?? 'pilihan-ganda'), [
+                                'question' => $question,
+                                'index' => $index,
+                            ])
                         </div>
-                    </fieldset>
-                @endforeach
-            </div>
+                    @endforeach
 
-            <div class="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Navigasi soal">
-                @foreach ($item['questions'] as $index => $question)
-                    <button type="button" @click="current = {{ $index }}"
-                        class="grid size-9 place-items-center rounded-lg border text-sm font-bold tabular-nums transition-colors"
-                        :class="answers[{{ $index }}] ? 'border-brand-orange/40 bg-brand-orange/10 text-brand-orange-800' :
-                            'border-stone-200 text-stone-500 hover:bg-stone-50'"
-                        :aria-current="current === {{ $index }} ? 'true' : null">{{ $index + 1 }}</button>
-                @endforeach
-            </div>
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+                        <button type="button" @click="current--" :disabled="current === 0"
+                            class="ui-button border-stone-300 disabled:opacity-40">
+                            <x-ui.fa name="chevron-left" class="size-4" />
+                            Sebelumnya
+                        </button>
 
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-4">
-                <button type="button" @click="current--" :disabled="current === 0"
-                    class="ui-button border-stone-300 disabled:opacity-40">
-                    <x-ui.fa name="chevron-left" class="size-4" />
-                    Sebelumnya
-                </button>
+                        <button type="button" @click="flags[current] = !flags[current]"
+                            class="inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+                            :class="flags[current] ? 'border-amber-400 bg-amber-50 text-amber-700' :
+                                'border-stone-300 text-stone-700 hover:bg-stone-50'">
+                            <x-ui.fa name="flag" class="size-4" />
+                            <span x-text="flags[current] ? 'Ditandai' : 'Tandai'">Tandai</span>
+                        </button>
 
-                <div class="flex flex-wrap items-center gap-3">
-                    <p class="text-xs font-semibold text-stone-500"><span x-text="answeredCount">0</span> dari
-                        {{ count($item['questions']) }} terjawab</p>
+                        <button type="button" @click="current++" x-show="current < {{ count($item['questions']) - 1 }}"
+                            x-cloak
+                            class="inline-flex items-center gap-2 rounded-xl bg-brand-orange-700 px-4 py-2.5 text-sm font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
+                            Selanjutnya
+                            <x-ui.fa name="chevron-right" class="size-4" />
+                        </button>
 
-                    <button type="button" @click="current++" x-show="current < {{ count($item['questions']) - 1 }}"
-                        x-cloak
-                        class="inline-flex items-center gap-2 rounded-xl bg-brand-orange-700 px-4 py-2.5 text-sm font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
-                        Selanjutnya
-                        <x-ui.fa name="chevron-right" class="size-4" />
-                    </button>
-
-                    <button type="button" @click="submit()" x-show="current === {{ count($item['questions']) - 1 }}"
-                        x-cloak
-                        class="inline-flex items-center gap-2 rounded-xl bg-brand-orange-700 px-4 py-2.5 text-sm font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
-                        <x-ui.fa name="paper-airplane" class="size-4" />
-                        Kumpulkan
-                    </button>
+                        <button type="button" @click="submit()"
+                            x-show="current === {{ count($item['questions']) - 1 }}" x-cloak
+                            class="inline-flex items-center gap-2 rounded-xl bg-brand-orange-700 px-4 py-2.5 text-sm font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
+                            <x-ui.fa name="paper-airplane" class="size-4" />
+                            Kumpulkan
+                        </button>
+                    </div>
                 </div>
             </div>
+
+            <aside class="space-y-4">
+                <div class="rounded-2xl border border-stone-200 bg-brand-milk p-5">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="grid size-8 place-items-center rounded-lg bg-brand-orange/10 text-brand-orange-800">
+                            <x-ui.fa name="academic-cap" class="size-4" />
+                        </span>
+                        <p class="text-sm font-bold">Informasi Kuis</p>
+                    </div>
+
+                    <dl class="mt-4 space-y-3 text-sm">
+                        <div>
+                            <dt class="text-xs font-semibold text-stone-500">Poin</dt>
+                            <dd class="font-bold tabular-nums">
+                                {{ (int) round(100 / count($item['questions'])) }}</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-stone-500">Waktu Tersisa</dt>
+                            <dd><livewire:quiz-timer :minutes="$item['minutes']" /></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="rounded-2xl border border-stone-200 bg-brand-milk p-5">
+                    <div class="flex items-center gap-2">
+                        <x-ui.fa name="list-bullet" class="size-4 text-stone-600" />
+                        <p class="text-sm font-bold">Daftar Soal</p>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <span
+                            class="rounded-full bg-brand-orange/10 px-2.5 py-1 text-[11px] font-bold text-brand-orange-800">Soal
+                            Kuis</span>
+                        <span class="text-xs text-stone-500">{{ count($item['questions']) }} soal</span>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap gap-1.5" aria-label="Navigasi soal">
+                        @foreach ($item['questions'] as $index => $question)
+                            <button type="button" @click="current = {{ $index }}"
+                                class="grid size-9 shrink-0 place-items-center rounded-lg border text-sm font-bold tabular-nums transition-colors"
+                                :class="answers[{{ $index }}] ? 'border-emerald-500 bg-emerald-50 text-emerald-700' :
+                                    (flags[{{ $index }}] ? 'border-amber-400 bg-amber-50 text-amber-700' :
+                                        'border-stone-200 text-stone-500 hover:bg-stone-50')"
+                                :aria-current="current === {{ $index }} ? 'true' : null">{{ $index + 1 }}</button>
+                        @endforeach
+                    </div>
+
+                    <div class="mt-4 border-t border-stone-100 pt-3">
+                        <p class="text-xs font-bold">Keterangan</p>
+                        <ul class="mt-2 space-y-1.5 text-xs text-stone-600">
+                            <li class="flex items-center gap-2">
+                                <span class="size-3.5 rounded border border-stone-300 bg-brand-milkwhite"></span>
+                                Belum dijawab
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="size-3.5 rounded border border-emerald-500 bg-emerald-500"></span>
+                                Sudah dijawab
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="size-3.5 rounded border border-amber-400 bg-amber-400"></span>
+                                Ditandai untuk ditinjau
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
         </div>
 
         <div x-show="finished" x-cloak
@@ -98,7 +144,13 @@
                 x-text="passed ? 'Lulus' : 'Belum lulus'"></p>
 
             <p class="mt-3 text-sm text-stone-600"><span class="font-bold" x-text="correct">0</span> dari
-                {{ count($item['questions']) }} jawaban benar. Nilai lulus {{ $item['passing'] }}.</p>
+                <span x-text="gradable.length">0</span> jawaban benar. Nilai lulus {{ $item['passing'] }}.
+            </p>
+            <p class="mt-1 text-xs text-stone-400" x-show="essayCount > 0" x-cloak><span x-text="essayCount">0</span>
+                soal esai menunggu penilaian tutor.</p>
+            <p class="mt-1 text-xs text-stone-400" x-show="awayCount > 0" x-cloak>Terpantau keluar tab
+                <span x-text="awayCount">0</span> kali selama pengerjaan.
+            </p>
             <p class="mt-1 text-xs text-stone-400">Percobaan ini belum tersimpan, masih UI.</p>
 
             <div class="mt-6 flex flex-wrap justify-center gap-2">
@@ -112,64 +164,125 @@
                 </a>
             </div>
         </div>
+
+        <div x-show="away" x-cloak
+            class="fixed inset-0 z-[60] grid place-items-center bg-stone-950/70 p-4 backdrop-blur-sm"
+            role="alertdialog" aria-modal="true" aria-labelledby="anti-cheat-title">
+            <div class="w-full max-w-md rounded-2xl border border-stone-200 bg-brand-milk p-6 text-center shadow-2xl">
+                <span class="mx-auto grid size-12 place-items-center rounded-full bg-red-100 text-red-600">
+                    <x-ui.fa name="exclamation-triangle" class="size-6" />
+                </span>
+
+                <p id="anti-cheat-title" class="mt-4 text-lg font-extrabold leading-snug">
+                    Maaf, jangan pergi dari tab ini selagi mengerjakan quiz
+                </p>
+                <p class="mt-1.5 text-sm leading-relaxed text-stone-600">
+                    Waktu kuis tetap berjalan. Kembali ke tab ini dan tunggu hitungan selesai untuk melanjutkan.
+                </p>
+
+                <p class="mt-4 text-xs font-semibold text-stone-500" x-show="awayCount > 1" x-cloak>
+                    Peringatan ke-<span x-text="awayCount">1</span>
+                </p>
+
+                <button type="button" @click="resume()" :disabled="awayLeft > 0"
+                    class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-orange-700 px-4 py-2.5 text-sm font-bold text-brand-milk transition-opacity hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:cursor-not-allowed disabled:opacity-50">
+                    <span x-text="awayLeft > 0 ? 'Tunggu ' + awayLeft + ' detik' : 'Saya mengerti, lanjutkan'">Tunggu
+                        5 detik</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <script>
         document.addEventListener('alpine:init', () => {
-            Alpine.data('quizAttempt', (questions, passing, seconds) => ({
+            Alpine.data('quizAttempt', (questions, passing) => ({
                 questions,
                 passing,
-                seconds,
                 answers: {},
+                flags: {},
                 current: 0,
-                left: seconds,
                 finished: false,
-                timer: null,
-                get answeredCount() {
-                    return Object.keys(this.answers).length;
+                away: false,
+                awayLeft: 0,
+                awayCount: 0,
+                awayTimer: null,
+                get gradable() {
+                    return this.questions
+                        .map((question, index) => ({
+                            question,
+                            index
+                        }))
+                        .filter((item) => item.question.answer);
+                },
+                get essayCount() {
+                    return this.questions.filter((question) => question.type === 'essay').length;
                 },
                 get correct() {
-                    return this.questions.filter((question, index) => this.answers[index] === question.answer)
+                    return this.gradable.filter((item) => this.answers[item.index] === item.question
+                            .answer)
                         .length;
                 },
                 get score() {
-                    return Math.round((this.correct / this.questions.length) * 100);
+                    return this.gradable.length ? Math.round((this.correct / this.gradable.length) *
+                        100) : 0;
                 },
                 get passed() {
                     return this.score >= this.passing;
                 },
-                get clock() {
-                    const minutes = String(Math.floor(this.left / 60)).padStart(2, '0');
-                    const secondsLeft = String(this.left % 60).padStart(2, '0');
-                    return `${minutes}:${secondsLeft}`;
-                },
                 init() {
-                    this.start();
+                    this.onBlur = () => this.detectAway();
+                    this.onVisibility = () => {
+                        if (document.hidden) this.detectAway();
+                    };
+                    // Anti-cheat mati selama development: listener tidak dipasang.
+                    // window.addEventListener('blur', this.onBlur);
+                    // document.addEventListener('visibilitychange', this.onVisibility);
                 },
                 destroy() {
-                    clearInterval(this.timer);
+                    clearInterval(this.awayTimer);
+                    window.removeEventListener('blur', this.onBlur);
+                    document.removeEventListener('visibilitychange', this.onVisibility);
                 },
-                start() {
-                    clearInterval(this.timer);
-                    this.timer = setInterval(() => {
-                        if (this.finished) return;
-                        if (this.left > 0) {
-                            this.left--;
-                        } else {
-                            this.submit();
-                        }
+                detectAway() {
+                    if (this.finished || this.away) return;
+
+                    this.away = true;
+                    this.awayCount++;
+                    this.awayLeft = 5;
+
+                    const alarm = this.$refs.alarm;
+                    if (alarm) {
+                        alarm.currentTime = 0;
+                        alarm.play().catch(() => {});
+                    }
+
+                    clearInterval(this.awayTimer);
+                    this.awayTimer = setInterval(() => {
+                        if (this.awayLeft > 0) this.awayLeft--;
+                        if (this.awayLeft === 0) clearInterval(this.awayTimer);
                     }, 1000);
+                },
+                resume() {
+                    if (this.awayLeft > 0) return;
+
+                    this.away = false;
+                    clearInterval(this.awayTimer);
+
+                    const alarm = this.$refs.alarm;
+                    if (alarm) {
+                        alarm.pause();
+                        alarm.currentTime = 0;
+                    }
                 },
                 submit() {
                     this.finished = true;
-                    clearInterval(this.timer);
                 },
                 retry() {
                     this.answers = {};
+                    this.flags = {};
                     this.current = 0;
-                    this.left = this.seconds;
                     this.finished = false;
-                    this.start();
+                    window.dispatchEvent(new CustomEvent('timer-restart'));
                 },
             }));
         });

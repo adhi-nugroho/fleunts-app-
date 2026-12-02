@@ -4,7 +4,7 @@
     $groups = [
         [
             'items' => [
-                ['label' => 'Beranda', 'href' => route('index'), 'route' => 'index', 'icon' => 'house'],
+                ['label' => 'Beranda', 'href' => route('home.index'), 'route' => 'home.*', 'icon' => 'house'],
                 ['label' => 'Connect', 'href' => route('forum.index'), 'route' => 'forum.*', 'icon' => 'comments'],
             ],
         ],

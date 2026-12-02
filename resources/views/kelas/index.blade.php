@@ -15,7 +15,7 @@
                             class="mt-3 inline-block rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-semibold text-stone-600">{{ $course->category }}</span>
                     </div>
                     <div class="mt-auto border-t border-stone-100 p-4">
-                        <a href="{{ route('courses.show', $course->slug) }}"
+                        <a href="{{ route('kelas.show', $course->slug) }}"
                             class="inline-flex items-center gap-1.5 rounded-lg bg-brand-orange-700 px-3.5 py-2 text-xs font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">Lihat
                             kelas</a>
                     </div>

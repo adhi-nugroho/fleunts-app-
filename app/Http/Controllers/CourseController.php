@@ -95,8 +95,20 @@ class CourseController extends Controller
         return $this->page($this->findCourse($course), $this->modules(), null, 'quiz', $quiz);
     }
 
-    private function page(array $course, array $modules, ?string $moduleSlug, ?string $type, ?string $itemSlug): View
+    public function quizAttempt(string $course, string $quiz): View
     {
+        return $this->page($this->findCourse($course), $this->modules(), null, 'quiz', $quiz,
+            'courses.quiz-attempt');
+    }
+
+    private function page(
+        array $course,
+        array $modules,
+        ?string $moduleSlug,
+        ?string $type,
+        ?string $itemSlug,
+        string $view = 'courses.show',
+    ): View {
         $current = null;
         $item = null;
 
@@ -117,7 +129,7 @@ class CourseController extends Controller
 
         [$prev, $next] = $this->neighbours($course, $modules, $item);
 
-        return view('courses.show', compact('course', 'modules', 'current', 'item', 'prev', 'next'));
+        return view($view, compact('course', 'modules', 'current', 'item', 'prev', 'next'));
     }
 
     private function neighbours(array $course, array $modules, ?array $item): array
@@ -197,11 +209,52 @@ class CourseController extends Controller
                         'type' => 'quiz',
                         'slug' => 'kuis-perkenalan',
                         'title' => 'Kuis Module 1',
-                        'duration' => '10 menit',
-                        'questions' => 10,
+                        'minutes' => 10,
                         'passing' => 70,
                         'max_attempts' => 3,
                         'attempts' => [],
+                        'questions' => [
+                            [
+                                'prompt' => 'Sapaan mana yang paling santai?',
+                                'options' => [
+                                    'a' => 'Good morning',
+                                    'b' => 'Hi',
+                                    'c' => 'How do you do?',
+                                    'd' => 'Good evening',
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Kalimat perkenalan mana yang paling wajar?',
+                                'options' => [
+                                    'a' => 'I am Adhi, from Bandung.',
+                                    'b' => 'Me Adhi Bandung.',
+                                    'c' => 'My name Adhi is from Bandung.',
+                                    'd' => 'I from Bandung am Adhi.',
+                                ],
+                                'answer' => 'a',
+                            ],
+                            [
+                                'prompt' => 'Lawan bicara menyebut namanya terlalu cepat. Respons paling sopan?',
+                                'options' => [
+                                    'a' => 'What?',
+                                    'b' => 'Sorry, could you repeat your name?',
+                                    'c' => 'Again.',
+                                    'd' => 'Huh?',
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Kapan "How do you do?" paling tepat dipakai?',
+                                'options' => [
+                                    'a' => 'Ke teman dekat',
+                                    'b' => 'Di situasi resmi',
+                                    'c' => 'Di chat singkat',
+                                    'd' => 'Saat menelepon',
+                                ],
+                                'answer' => 'b',
+                            ],
+                        ],
                     ],
                 ],
             ],
@@ -241,12 +294,53 @@ class CourseController extends Controller
                         'type' => 'quiz',
                         'slug' => 'kuis-small-talk',
                         'title' => 'Kuis Module 2',
-                        'duration' => '10 menit',
-                        'questions' => 8,
+                        'minutes' => 10,
                         'passing' => 70,
                         'max_attempts' => 3,
                         'attempts' => [
                             ['date' => '28 Nov 2026', 'score' => 80, 'passed' => true],
+                        ],
+                        'questions' => [
+                            [
+                                'prompt' => 'Topik mana yang aman untuk small talk di kantor?',
+                                'options' => [
+                                    'a' => 'How was your weekend?',
+                                    'b' => 'How much is your salary?',
+                                    'c' => 'Are you sick?',
+                                    'd' => 'Who did you vote for?',
+                                ],
+                                'answer' => 'a',
+                            ],
+                            [
+                                'prompt' => 'Topik mana yang sebaiknya dihindari?',
+                                'options' => [
+                                    'a' => 'Cuaca',
+                                    'b' => 'Makanan',
+                                    'c' => 'Gaji',
+                                    'd' => 'Perjalanan ke kantor',
+                                ],
+                                'answer' => 'c',
+                            ],
+                            [
+                                'prompt' => 'Rekan bilang "It was fine." Lanjutan paling natural?',
+                                'options' => [
+                                    'a' => 'Okay, bye.',
+                                    'b' => 'Nice, what did you do?',
+                                    'c' => 'Why?',
+                                    'd' => 'I do not care.',
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Setelah bertanya, yang sebaiknya dilakukan?',
+                                'options' => [
+                                    'a' => 'Menyiapkan jawaban sendiri',
+                                    'b' => 'Memberi jeda dan mendengarkan',
+                                    'c' => 'Ganti topik langsung',
+                                    'd' => 'Melihat ponsel',
+                                ],
+                                'answer' => 'b',
+                            ],
                         ],
                     ],
                 ],
@@ -275,13 +369,54 @@ class CourseController extends Controller
                         'type' => 'quiz',
                         'slug' => 'kuis-telepon',
                         'title' => 'Kuis Module 3',
-                        'duration' => '12 menit',
-                        'questions' => 12,
+                        'minutes' => 12,
                         'passing' => 70,
                         'max_attempts' => 3,
                         'attempts' => [
                             ['date' => '21 Nov 2026', 'score' => 50, 'passed' => false],
                             ['date' => '25 Nov 2026', 'score' => 75, 'passed' => true],
+                        ],
+                        'questions' => [
+                            [
+                                'prompt' => 'Cara paling baku memperkenalkan diri di telepon?',
+                                'options' => [
+                                    'a' => 'This is Adhi speaking.',
+                                    'b' => 'I am Adhi call.',
+                                    'c' => 'Adhi here call.',
+                                    'd' => 'Call Adhi.',
+                                ],
+                                'answer' => 'a',
+                            ],
+                            [
+                                'prompt' => 'Minta bicara dengan orang tertentu?',
+                                'options' => [
+                                    'a' => 'I want Mr. Andi.',
+                                    'b' => 'Could I speak to Mr. Andi?',
+                                    'c' => 'Mr. Andi now.',
+                                    'd' => 'Give me Andi.',
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Sambungan kurang jelas, sebaiknya?',
+                                'options' => [
+                                    'a' => 'Menebak saja',
+                                    'b' => 'Sorry, the line is not clear. Could you repeat that?',
+                                    'c' => 'Diam sampai jelas',
+                                    'd' => 'Menutup telepon',
+                                ],
+                                'answer' => 'b',
+                            ],
+                            [
+                                'prompt' => 'Meminta lawan bicara menunggu sebentar?',
+                                'options' => [
+                                    'a' => 'Wait.',
+                                    'b' => 'Could you hold for a moment?',
+                                    'c' => 'Stay there.',
+                                    'd' => 'One minute only.',
+                                ],
+                                'answer' => 'b',
+                            ],
                         ],
                     ],
                 ],

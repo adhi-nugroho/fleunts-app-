@@ -37,6 +37,7 @@ Route::prefix('kursus/{course}')->name('courses.')->group(function () {
     Route::get('/module/{module}', [CourseController::class, 'module'])->name('modules.show');
     Route::get('/materi/{lesson}', [CourseController::class, 'lesson'])->name('lessons.show');
     Route::get('/kuis/{quiz}', [CourseController::class, 'quiz'])->name('quizzes.show');
+    Route::get('/kuis/{quiz}/kerjakan', [CourseController::class, 'quizAttempt'])->name('quizzes.attempt');
 });
 
 Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');

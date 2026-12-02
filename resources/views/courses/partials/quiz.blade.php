@@ -5,7 +5,7 @@
     <article class="rounded-2xl border border-stone-200 bg-brand-milk p-5 sm:p-6">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span class="rounded-full bg-stone-100 px-2.5 py-1 text-stone-600">Kuis</span>
-            <span class="text-stone-500">{{ $item['duration'] }}</span>
+            <span class="text-stone-500">{{ $item['minutes'] }} menit</span>
         </div>
 
         <h2 class="mt-3 text-xl font-extrabold tracking-tight sm:text-2xl">{{ $item['title'] }}</h2>
@@ -15,11 +15,11 @@
         <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div class="rounded-xl bg-stone-50 p-3">
                 <dt class="text-xs font-semibold text-stone-500">Jumlah soal</dt>
-                <dd class="mt-0.5 text-lg font-bold tabular-nums">{{ $item['questions'] }}</dd>
+                <dd class="mt-0.5 text-lg font-bold tabular-nums">{{ count($item['questions']) }}</dd>
             </div>
             <div class="rounded-xl bg-stone-50 p-3">
                 <dt class="text-xs font-semibold text-stone-500">Durasi</dt>
-                <dd class="mt-0.5 text-lg font-bold">{{ $item['duration'] }}</dd>
+                <dd class="mt-0.5 text-lg font-bold">{{ $item['minutes'] }} menit</dd>
             </div>
             <div class="rounded-xl bg-stone-50 p-3">
                 <dt class="text-xs font-semibold text-stone-500">Nilai lulus</dt>
@@ -38,12 +38,11 @@
             <li>Jawaban tidak bisa diubah setelah dikirim.</li>
         </ul>
 
-        <a href="#"
+        <a href="{{ route('courses.quizzes.attempt', [$course['slug'], $item['slug']]) }}"
             class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-orange-700 px-4 py-2.5 text-sm font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
             <x-ui.fa :name="count($attempts) ? 'arrow-path' : 'pencil-square'" class="size-4" />
             {{ count($attempts) ? 'Ambil ulang kuis' : 'Kerjakan kuis' }}
         </a>
-        <p class="mt-2 text-xs text-stone-400">Layar soal belum dibuat. Tombol ini masih penanda UI.</p>
     </article>
 
     <section aria-labelledby="riwayat-heading">

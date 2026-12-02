@@ -14,9 +14,9 @@
                         <span class="block truncate text-sm font-semibold">{{ $entry['title'] }}</span>
                         <span class="text-xs text-stone-500">
                             {{ $entry['type'] === 'quiz' ? 'Kuis' : ($entry['format'] === 'video' ? 'Video' : 'Bacaan') }}
-                            · {{ $entry['duration'] }}
+                            · {{ $entry['type'] === 'quiz' ? $entry['minutes'] . ' menit' : $entry['duration'] }}
                             @if ($entry['type'] === 'quiz')
-                                · {{ $entry['questions'] }} soal
+                                · {{ count($entry['questions']) }} soal
                             @endif
                         </span>
                     </span>

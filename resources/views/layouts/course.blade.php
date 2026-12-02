@@ -22,7 +22,7 @@
             @include('courses.partials.syllabus')
         </aside>
 
-        <div class="flex h-dvh flex-1 flex-col overflow-y-auto overscroll-contain bg-brand-milk lg:rounded-t-2xl">
+        <div class="flex h-dvh flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-brand-milk lg:rounded-t-2xl">
             <header
                 class="sticky top-0 z-20 flex items-center gap-2 border-b border-stone-200/70 bg-brand-milk/90 px-5 py-3 backdrop-blur sm:px-8 lg:px-10">
                 <a href="{{ route('courses.index') }}"
@@ -44,9 +44,9 @@
 
         <div x-show="syllabus" x-cloak class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true"
             aria-label="Silabus kursus">
-            <div x-show="syllabus" x-transition.opacity class="absolute inset-0 bg-stone-950/40"
+            <div x-show="syllabus" x-cloak x-transition.opacity class="absolute inset-0 bg-stone-950/40"
                 @click="syllabus = false"></div>
-            <div x-show="syllabus" x-transition:enter="transition ease-out duration-200"
+            <div x-show="syllabus" x-cloak x-transition:enter="transition ease-out duration-200"
                 x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
                 x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="-translate-x-full"

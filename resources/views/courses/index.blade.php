@@ -2,7 +2,7 @@
 
     <div class="flex flex-wrap items-center gap-3">
         {{-- Tab --}}
-        <nav class="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-stone-200/80 p-1"
+        <nav class="inline-flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-xl bg-stone-200/80 p-1"
             aria-label="Filter kursus">
             @foreach ($tabs as $item)
                 <a href="{{ route('courses.index', ['tab' => $item['key']] + ($q !== '' ? ['q' => $q] : []) + ($program !== '' ? ['program' => $program] : [])) }}"
@@ -41,10 +41,10 @@
     <div class="mt-5">
         <p class="text-xs font-semibold text-stone-500">Tampilkan hasil dengan kategori ini</p>
         <div class="mt-2 flex flex-wrap gap-2">
-            <label class="relative">
+            <label class="relative w-full min-w-0 sm:w-auto">
                 <span class="sr-only">Kategori</span>
                 <select name="kategori" form="filter-form" onchange="this.form.submit()"
-                    class="appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange">
+                    class="w-full appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange sm:w-auto">
                     <option value="Semua">Kategori: Semua</option>
                     @foreach ($filterOptions['kategori'] as $option)
                         <option value="{{ $option }}" @selected($category === $option)>Kategori: {{ $option }}
@@ -54,10 +54,10 @@
                 <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
-            <label class="relative">
+            <label class="relative w-full min-w-0 sm:w-auto">
                 <span class="sr-only">Kemajuan</span>
                 <select name="kemajuan" form="filter-form" onchange="this.form.submit()"
-                    class="appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange">
+                    class="w-full appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange sm:w-auto">
                     <option value="Semua">Kemajuan: Semua</option>
                     @foreach ($filterOptions['kemajuan'] as $option)
                         <option value="{{ $option }}" @selected($level === $option)>Kemajuan: {{ $option }}
@@ -67,10 +67,10 @@
                 <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
-            <label class="relative">
+            <label class="relative w-full min-w-0 sm:w-auto">
                 <span class="sr-only">Instruktur</span>
                 <select name="instruktur" form="filter-form" onchange="this.form.submit()"
-                    class="appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange">
+                    class="w-full appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange sm:w-auto">
                     <option value="Semua">Instruktur: Semua</option>
                     @foreach ($filterOptions['instruktur'] as $option)
                         <option value="{{ $option }}" @selected($tutor === $option)>Instruktur:
@@ -80,10 +80,10 @@
                 <x-ui.fa name="chevron-down"
                     class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-stone-400" />
             </label>
-            <label class="relative">
+            <label class="relative w-full min-w-0 sm:w-auto">
                 <span class="sr-only">Urutkan kursus</span>
                 <select name="sort" form="filter-form" onchange="this.form.submit()"
-                    class="appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange">
+                    class="w-full appearance-none rounded-xl border border-stone-300 bg-brand-milk py-2.5 pl-4 pr-9 text-sm font-medium focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange sm:w-auto">
                     <option value="terakhir" @selected($sort === 'terakhir')>Urutkan: Terakhir Diakses</option>
                     <option value="nama" @selected($sort === 'nama')>Urutkan: Nama A-Z</option>
                     <option value="progres" @selected($sort === 'progres')>Urutkan: Progres Tertinggi</option>
@@ -110,7 +110,7 @@
                     <span
                         class="px-4 text-center text-lg font-extrabold tracking-tight text-brand-milk">{{ $course->level }}</span>
                     <button type="button"
-                        class="absolute right-2.5 top-2.5 grid size-8 place-items-center rounded-lg bg-brand-milk text-stone-600 opacity-0 transition-opacity hover:text-stone-900 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+                        class="absolute right-2.5 top-2.5 grid size-8 place-items-center rounded-lg bg-brand-milk text-stone-600 transition-opacity hover:text-stone-900 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange lg:opacity-0 lg:group-hover:opacity-100"
                         aria-label="Opsi {{ $course->title }}">
                         <x-ui.fa name="ellipsis-vertical" class="size-4" />
                     </button>

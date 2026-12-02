@@ -35,5 +35,7 @@ class DatabaseSeeder extends Seeder
         foreach ($categories as $category) {
             ForumCategory::firstOrCreate(['slug' => $category['slug']], $category);
         }
+
+        $this->call(AdminSeeder::class);
     }
 }

@@ -22,7 +22,7 @@
         @include('layouts.partials.other-menu')
 
         <div
-            class="h-dvh flex-1 flex-col overflow-y-auto overscroll-contain bg-stone-50 scrollbar-none lg:ml-64 lg:rounded-t-2xl [&::-webkit-scrollbar]:hidden">
+            class="h-dvh flex-1 flex-col overflow-y-auto overscroll-contain bg-brand-milk scrollbar-none lg:ml-64 lg:rounded-t-2xl [&::-webkit-scrollbar]:hidden">
             @include('layouts.partials.topbar')
 
             <main class="px-5 pt-7 pb-28 sm:px-8 lg:px-10 lg:pt-10 lg:pb-10">

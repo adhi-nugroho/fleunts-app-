@@ -31,10 +31,6 @@ services:
             target: prod
         container_name: fluentz-app
 
-    app2:
-        <<: *app
-        container_name: fluentz-app2
-
     proxy:
         image: caddy:2-alpine
         container_name: fluentz-proxy
@@ -45,8 +41,6 @@ services:
             - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
         depends_on:
             app:
-                condition: service_started
-            app2:
                 condition: service_started
         networks:
             - appnet

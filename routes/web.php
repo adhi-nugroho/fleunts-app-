@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin\CourseController as AdminCourseController;
+use App\Http\Controllers\Admin\ForumCategoryController as AdminForumCategoryController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\HomeController;
@@ -9,6 +11,19 @@ use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/courses');
+    Route::get('/courses', [AdminCourseController::class, 'index'])->name('courses.index');
+    Route::get('/courses/create', [AdminCourseController::class, 'create'])->name('courses.create');
+    Route::post('/courses', [AdminCourseController::class, 'store'])->name('courses.store');
+    Route::get('/courses/{course}/edit', [AdminCourseController::class, 'edit'])->name('courses.edit');
+    Route::put('/courses/{course}', [AdminCourseController::class, 'update'])->name('courses.update');
+    Route::delete('/courses/{course}', [AdminCourseController::class, 'destroy'])->name('courses.destroy');
+
+    Route::get('/forum', [AdminForumCategoryController::class, 'index'])->name('forum.index');
+    Route::post('/forum', [AdminForumCategoryController::class, 'store'])->name('forum.store');
+});
 
 Route::get('/kursus-saya', [CourseController::class, 'index'])->name('courses.index');
 

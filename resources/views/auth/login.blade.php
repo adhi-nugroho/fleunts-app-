@@ -54,8 +54,7 @@
                         Ingat saya
                     </label>
 
-                    <x-button type="submit"
-                        class="w-full bg-brand-orange-700 text-white hover:bg-brand-orange-800">
+                    <x-button type="submit" class="w-full bg-brand-orange-700 text-brand-milk hover:bg-brand-orange">
                         Masuk
                     </x-button>
                 </form>

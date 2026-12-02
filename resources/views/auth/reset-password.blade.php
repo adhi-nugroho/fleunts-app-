@@ -32,7 +32,7 @@
                         <x-form.input name="password_confirmation" type="password" autocomplete="new-password" placeholder="Ketik ulang password baru" class="mt-2" />
                     </div>
 
-                    <x-button type="submit" class="w-full bg-brand-orange-700 text-white hover:bg-brand-orange-800">
+                    <x-button type="submit" class="w-full bg-brand-orange-700 text-brand-milk hover:bg-brand-orange-800">
                         Simpan password baru
                     </x-button>
                 </form>

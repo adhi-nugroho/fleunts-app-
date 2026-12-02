@@ -5,57 +5,56 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-  --color-brand-orange: #ec5e27;
-  --color-brand-milk: #fdfdf1;
-  /* Varian gelap untuk tombol solid: 4.8:1 dan 6:1 dengan teks putih. */
-  --color-brand-orange-700: #c54a17;
-  --color-brand-orange-800: #ad3f12;
+    --color-brand-orange: #ec5e27;
+    --color-brand-milk: #fdfdf1;
+    --color-brand-milkwhite: #fff;
+    --color-brand-orange-700: #c54a17;
+    --color-brand-orange-800: #ad3f12;
+    --color-brand-orange-900: #8f330e;
 
-  --font-sans:
-    Figtree, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        Figtree, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-  --animate-flicker: flicker 1.6s ease-in-out infinite;
+    --animate-flicker: flicker 1.6s ease-in-out infinite;
 
-  @keyframes flicker {
-    0%,
-    100% {
-      transform: scale(1) rotate(-2deg);
+    @keyframes flicker {
+
+        0%,
+        100% {
+            transform: scale(1) rotate(-2deg);
+        }
+
+        30% {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        60% {
+            transform: scale(0.96) rotate(-1deg);
+        }
     }
-    30% {
-      transform: scale(1.08) rotate(2deg);
-    }
-    60% {
-      transform: scale(0.96) rotate(-1deg);
-    }
-  }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  [x-cloak] {
-    display: none !important;
-  }
+    [x-cloak] {
+        display: none !important;
+    }
 
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentcolor);
+    }
 }
 
-/* Base style tombol; utility yang dipasang di component menang karena layer utilities di atas components. */
 @layer components {
-  .ui-button {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:cursor-not-allowed disabled:opacity-50;
-  }
+    .ui-button {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-milk px-4 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .ui-button-link {
+        @apply flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-orange;
+    }
 }

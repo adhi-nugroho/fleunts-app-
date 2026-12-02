@@ -3,20 +3,20 @@
     <img src="{{ asset('assets/logo.webp') }}" alt="Logo Fluentz" class="h-auto w-44">
 
     <div class="max-w-md">
-        <h2 class="text-3xl leading-tight font-semibold text-white">
+        <h2 class="text-3xl leading-tight font-semibold text-brand-milk">
             Satu langkah kecil tiap hari, lama kelamaan lancar
         </h2>
         <p class="mt-3 text-sm text-stone-400">
             Lanjutkan progres belajarmu, jaga streak, dan capai target bahasa impianmu.
         </p>
 
-        <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5">
+        <div class="mt-8 rounded-2xl border border-brand-milk/10 bg-brand-milk p-5">
             <div class="flex items-center gap-3">
                 <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-orange/15">
                     <x-ui.fa name="fire" class="size-6 text-brand-orange" />
                 </span>
                 <div>
-                    <p class="text-2xl font-semibold tabular-nums text-white">
+                    <p class="text-2xl font-semibold tabular-nums text-brand-milk/5">
                         9 <span class="text-sm font-medium text-stone-400">hari</span>
                     </p>
                     <p class="text-xs text-stone-400">Runtutan belajar</p>
@@ -28,7 +28,7 @@
                     <span @class([
                         'h-1.5 flex-1 rounded-full',
                         'bg-brand-orange' => $day < 7,
-                        'bg-white/20' => $day === 7,
+                        'bg-brand-milk' => $day === 7,
                     ])></span>
                 @endforeach
             </div>

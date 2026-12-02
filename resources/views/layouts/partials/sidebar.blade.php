@@ -5,44 +5,48 @@
 
     <x-navigation.nav-links label="Navigasi utama" />
 
-    <div class="relative border-t border-white/10 p-4" x-data="{ account: false }">
+    <div class="relative border-t border-brand-milk/10 p-4" x-data="{ account: false }">
         <button type="button" @click="account = !account" :aria-expanded="account" aria-haspopup="menu"
-            class="flex w-full items-center gap-3 rounded-lg p-1 text-left hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+            class="group flex w-full items-center gap-3 rounded-lg p-1 text-left cursor-pointer hover:bg-brand-milk/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
             <span
-                class="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-sm font-bold text-white">AN</span>
+                class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-milk text-sm font-bold text-brand-orange transition-colors group-hover:text-brand-orange">AN</span>
             <span class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-semibold text-white">Adhi Nugroho</span> <span
-                    class="block truncate text-xs text-white/60">Paket Pro</span>
+                <span
+                    class="block truncate text-sm font-semibold text-brand-milk transition-colors group-hover:text-brand-orange">Adhi
+                    Nugroho</span>
+                <span class="block truncate text-xs text-brand-milk transition-colors group-hover:text-brand-orange">
+                    adhi@example.com
+                </span>
             </span>
-            <x-ui.fa name="chevron-right" class="size-4 shrink-0 text-white/50 transition-transform" ::class="account ? 'rotate-90' : ''" />
         </button>
 
-        <div x-show="account" x-transition.origin.bottom.left @click.outside="account = false"
-            @keydown.escape.window="account = false"
-            class="absolute bottom-8 left-full z-40 ml-2 w-56 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-xl"
-            role="menu" aria-label="Menu akun" x-cloak>
+        <x-ui.popup.simplepopupcard show="account" label="Menu akun">
             <div class="border-b border-stone-100 px-4 py-3">
-                <p class="truncate text-sm font-semibold text-white">Adhi Nugroho</p>
+                <p class="truncate text-sm font-semibold text-black">Adhi Nugroho</p>
                 <p class="truncate text-xs text-stone-500">adhi@example.com</p>
             </div>
-            <a href="{{ route('account.show') }}" role="menuitem"
-                class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-800">
+            <x-ui.button.buttonlink :href="route('account.show')" role="menuitem">
                 <x-ui.fa name="user" class="size-4 shrink-0" />
                 Akun saya
-            </a>
-            <a href="{{ route('settings.show') }}" role="menuitem"
-                class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-800">
+            </x-ui.button.buttonlink>
+            <x-ui.button.buttonlink :href="route('settings.show')" role="menuitem">
                 <x-ui.fa name="gear" class="size-4 shrink-0" />
                 Pengaturan
-            </a>
+            </x-ui.button.buttonlink>
+            @if (auth()->user()?->role === 'admin')
+                <x-ui.button.buttonlink :href="route('admin.courses.index')" role="menuitem">
+                    <x-ui.fa name="shield-check" class="size-4 shrink-0" />
+                    Admin panel
+                </x-ui.button.buttonlink>
+            @endif
             <form method="POST" action="#" role="none">
                 @csrf
-                <button type="submit" role="menuitem"
-                    class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-red-600">
+                <x-ui.button.buttonlink type="submit" role="menuitem"
+                    class="w-full text-red-600 hover:bg-red-50 hover:text-red-600 focus-visible:outline-red-600">
                     <x-ui.fa name="right-from-bracket" class="size-4 shrink-0" />
                     Keluar
-                </button>
+                </x-ui.button.buttonlink>
             </form>
-        </div>
+        </x-ui.popup.simplepopupcard>
     </div>
 </aside>

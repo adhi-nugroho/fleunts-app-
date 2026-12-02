@@ -1,4 +1,4 @@
-<x-app-layout title="Beranda">
+<x-app-layout>
 
     {{-- Progres belajar --}}
     <section aria-labelledby="progress-heading">
@@ -26,7 +26,7 @@
                         <span class="text-sm font-bold tabular-nums">{{ $course['progress'] }}%</span>
                     </div>
                     <div class="mt-4">
-                        <a href="#"
+                        <a href="{{ route('courses.show', $course['slug']) }}"
                             class="inline-block rounded-lg bg-brand-orange-700 px-4 py-2 text-sm font-semibold text-brand-milk hover:bg-brand-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">Buka
                             materi</a>
                     </div>

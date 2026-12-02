@@ -5,7 +5,7 @@
         <nav class="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-stone-200/80 p-1"
             aria-label="Filter kursus">
             @foreach ($tabs as $item)
-                <a href="{{ route('courses.index', ['tab' => $item['key']] + ($q !== '' ? ['q' => $q] : [])) }}"
+                <a href="{{ route('courses.index', ['tab' => $item['key']] + ($q !== '' ? ['q' => $q] : []) + ($program !== '' ? ['program' => $program] : [])) }}"
                     @if ($tab === $item['key']) aria-current="page" @endif
                     class="shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors {{ $tab === $item['key'] ? 'bg-brand-milk text-brand-orange-800 shadow-sm' : 'text-stone-600 hover:bg-brand-milk hover:text-stone-900' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
                     {{ $item['label'] }}
@@ -17,12 +17,25 @@
         <x-form.search-bar action="{{ route('courses.index') }}" :value="$q" placeholder="Cari kursus saya"
             class="w-full sm:ml-auto sm:w-72">
             <input type="hidden" name="tab" value="{{ $tab }}">
+            <input type="hidden" name="program" value="{{ $program }}">
             <input type="hidden" name="kategori" value="{{ $category }}">
             <input type="hidden" name="kemajuan" value="{{ $level }}">
             <input type="hidden" name="instruktur" value="{{ $tutor }}">
             <input type="hidden" name="sort" value="{{ $sort }}">
         </x-form.search-bar>
     </div>
+
+    @if ($programName)
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+            <span
+                class="inline-flex items-center gap-1.5 rounded-full bg-brand-orange/10 px-3 py-1.5 text-xs font-semibold text-brand-orange-800">
+                Program: {{ $programName }}
+            </span>
+            <a href="{{ route('courses.index', ['tab' => $tab]) }}"
+                class="rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">Hapus
+                filter program</a>
+        </div>
+    @endif
 
     {{-- Filter --}}
     <div class="mt-5">
@@ -82,6 +95,7 @@
     </div>
     <form id="filter-form" method="GET" action="{{ route('courses.index') }}">
         <input type="hidden" name="tab" value="{{ $tab }}">
+        <input type="hidden" name="program" value="{{ $program }}">
         <input type="hidden" name="q" value="{{ $q }}">
     </form>
 
@@ -111,7 +125,7 @@
                     <p class="mt-1 text-xs text-stone-500">{{ $course->tutor }}</p>
                     <div class="mt-3 flex flex-wrap gap-2">
                         @if ($course->progress === 100)
-                            <a href="#"
+                            <a href="{{ route('courses.show', $course->slug) }}"
                                 class="inline-flex items-center gap-1.5 rounded-lg bg-brand-orange-700 px-3.5 py-2 text-xs font-bold text-brand-milk/60 hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">Lihat
                                 course</a>
                             <a href="#"
@@ -120,11 +134,11 @@
                                 Download sertifikat
                             </a>
                         @elseif ($course->progress > 0)
-                            <a href="#"
+                            <a href="{{ route('courses.show', $course->slug) }}"
                                 class="inline-flex items-center gap-1.5 rounded-lg bg-brand-orange-700 px-3.5 py-2 text-xs font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">Lanjutkan
                                 pembelajaran</a>
                         @else
-                            <a href="#"
+                            <a href="{{ route('courses.show', $course->slug) }}"
                                 class="inline-flex items-center gap-1.5 rounded-lg bg-brand-orange-700 px-3.5 py-2 text-xs font-bold text-brand-milk hover:bg-brand-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">Mulai
                                 belajar</a>
                         @endif

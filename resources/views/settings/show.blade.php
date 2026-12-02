@@ -1,8 +1,6 @@
 <x-app-layout title="Pengaturan">
 
-    <h2 class="text-xl font-bold tracking-tight">Pengaturan</h2>
-
-    <div class="mt-4 grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+    <div class="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
 
         {{-- Sidebar pengaturan: sticky --}}
         <nav class="lg:sticky lg:top-20 lg:self-start" aria-label="Menu pengaturan">

@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ForumCategoryController as AdminForumCategoryCont
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LearningPathController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,17 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 Route::get('/kursus-saya', [CourseController::class, 'index'])->name('courses.index');
+
+Route::get('/kelas', [CourseController::class, 'catalog'])->name('kelas.index');
+
+Route::get('/learning-path', [LearningPathController::class, 'index'])->name('learning-paths.index');
+
+Route::prefix('kursus/{course}')->name('courses.')->group(function () {
+    Route::get('/', [CourseController::class, 'show'])->name('show');
+    Route::get('/module/{module}', [CourseController::class, 'module'])->name('modules.show');
+    Route::get('/materi/{lesson}', [CourseController::class, 'lesson'])->name('lessons.show');
+    Route::get('/kuis/{quiz}', [CourseController::class, 'quiz'])->name('quizzes.show');
+});
 
 Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
 

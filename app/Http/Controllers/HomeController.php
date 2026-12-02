@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\View\View;
+use Illuminate\Support\Str;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        $progressCourses = [
+        $progressCourses = collect([
             [
                 'title' => 'Bahasa Inggris untuk Percakapan Sehari-hari',
                 'level' => 'Menengah',
@@ -21,7 +22,7 @@ class HomeController extends Controller
                 'progress' => 45,
                 'next' => 'Latihan 12: Inference Questions',
             ],
-        ];
+        ])->map(fn ($course) => $course + ['slug' => Str::slug($course['title'])])->all();
 
         $recommendations = [
             [

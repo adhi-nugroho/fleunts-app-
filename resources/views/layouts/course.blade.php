@@ -23,6 +23,8 @@
         </aside>
 
         <div class="flex h-dvh flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-brand-milk lg:rounded-t-2xl">
+            @include('layouts.partials.env-banner')
+
             <header
                 class="sticky top-0 z-20 flex items-center gap-2 border-b border-stone-200/70 bg-brand-milk/90 px-5 py-3 backdrop-blur sm:px-8 lg:px-10">
                 <a href="{{ route('courses.index') }}"

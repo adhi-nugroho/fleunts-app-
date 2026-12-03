@@ -16,6 +16,7 @@
 </head>
 
 <body class="min-h-dvh bg-brand-milk font-sans text-stone-900 antialiased">
+    @include('layouts.partials.env-banner')
     <header class="border-b border-stone-200">
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:px-8">
             <a href="{{ route('index') }}"

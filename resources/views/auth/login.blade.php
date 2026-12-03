@@ -22,8 +22,8 @@
                     @endif
 
                     <div>
-                        <x-form.label for="email">Email</x-form.label>
-                        <x-form.input name="email" type="email" autocomplete="email" placeholder="nama@email.com"
+                        <x-form.label for="username">Username</x-form.label>
+                        <x-form.input name="username" type="text" autocomplete="username" placeholder="username kamu"
                             autofocus class="mt-2" />
                     </div>
 
@@ -47,12 +47,6 @@
                             </x-slot:trailing>
                         </x-form.input>
                     </div>
-
-                    <label class="flex items-center gap-2.5 text-sm font-medium text-stone-600">
-                        <input type="checkbox" name="remember"
-                            class="size-4 rounded border-stone-300 text-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
-                        Ingat saya
-                    </label>
 
                     <x-button type="submit" class="w-full bg-brand-orange-700 text-brand-milk hover:bg-brand-orange">
                         Masuk

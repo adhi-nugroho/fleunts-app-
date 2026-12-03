@@ -16,7 +16,7 @@
                     <x-ui.fa name="fire" class="size-6 text-brand-orange" />
                 </span>
                 <div>
-                    <p class="text-2xl font-semibold tabular-nums text-brand-milk/5">
+                    <p class="text-2xl font-semibold tabular-nums text-stone-400">
                         9 <span class="text-sm font-medium text-stone-400">hari</span>
                     </p>
                     <p class="text-xs text-stone-400">Runtutan belajar</p>

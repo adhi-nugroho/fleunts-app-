@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [CourseController::class, 'landing'])->name('index');
 
-Route::get('/beranda', [HomeController::class, 'index'])->name('home.index');
+Route::get('/beranda', [HomeController::class, 'index'])->middleware('auth')->name('home.index');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::redirect('/', '/admin/courses');
@@ -56,7 +56,7 @@ Route::prefix('forum')->name('forum.')->group(function () {
     Route::get('/{slug}/{thread}', [ForumController::class, 'thread'])->name('thread');
 });
 
-Route::name('home.')->prefix('home')->group(function () {
+Route::middleware('auth')->name('home.')->prefix('home')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('up');
 });
 

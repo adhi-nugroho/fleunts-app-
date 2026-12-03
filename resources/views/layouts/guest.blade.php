@@ -16,6 +16,7 @@
 </head>
 
 <body class="font-sans bg-stone-50 text-stone-900 antialiased">
+    @include('layouts.partials.env-banner')
     {{ $slot }}
     @livewireScripts
 </body>

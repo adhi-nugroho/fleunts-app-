@@ -23,6 +23,8 @@
 
         <div
             class="h-dvh flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-brand-milk scrollbar-none lg:ml-64 lg:rounded-t-2xl [&::-webkit-scrollbar]:hidden">
+            @include('layouts.partials.env-banner')
+
             @if (!blank($title))
                 @include('layouts.partials.topbar')
             @endif

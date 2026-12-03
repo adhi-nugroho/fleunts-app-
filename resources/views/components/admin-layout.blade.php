@@ -62,6 +62,8 @@
         </aside>
 
         <div class="flex min-w-0 flex-1 flex-col overflow-hidden bg-brand-milk lg:rounded-2xl">
+            @include('layouts.partials.env-banner')
+
             <header class="sticky top-0 z-20 border-b border-stone-200/70 bg-brand-milk/90 px-5 pt-3 backdrop-blur sm:px-8 lg:px-10">
                 <div class="flex items-center gap-3">
                     <img src="{{ asset('assets/logo.webp') }}" alt="Logo Fluentz" class="h-7 w-auto lg:hidden">
